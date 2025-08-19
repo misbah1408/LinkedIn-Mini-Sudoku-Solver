@@ -1,0 +1,233 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Game board container */
+.game-board {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 100%;
+}
+
+/* Sudoku grid wrapper */
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  border: 3px solid #333;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Each sudoku cell */
+.sudoku-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bbb;
+  height: 60px;
+}
+
+/* Editable input */
+.sudoku-cell input {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  border: none;
+  outline: none;
+  background: #fafafa;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.sudoku-cell input:hover:not([readonly]) {
+  background: #e3f2fd;
+}
+
+/* Prefilled cells */
+.sudoku-cell input[readonly] {
+  background: #e8eaf6;
+  color: #1a237e;
+  font-weight: 700;
+  cursor: default;
+}
+
+/* Thick borders for sub-grids (2x3) */
+.sudoku-cell:nth-child(3n) {
+  border-right: 3px solid #333;
+}
+.sudoku-cell:nth-child(n + 7):nth-child(-n + 12),
+.sudoku-cell:nth-child(n + 19):nth-child(-n + 24) {
+  border-bottom: 3px solid #333;
+}
+
+/* Controls below board */
+.sudoku-under-board-controls-container {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.sudoku-under-board__cta {
+  padding: 8px 16px;
+  background: #1976d2;
+  color: white;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.sudoku-under-board__cta:hover {
+  background: #0d47a1;
+}
+
+.sudoku-under-board__cta--disabled {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* Number input buttons */
+.sudoku-input-buttons-container {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sudoku-input-buttons__numbers,
+.sudoku-input-buttons__controls {
+  display: flex;
+  gap: 10px;
+}
+
+.sudoku-input-button {
+  width: 50px;
+  height: 50px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: #1976d2;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sudoku-input-button:hover:not(:disabled) {
+  background: #0d47a1;
+}
+
+.sudoku-input-button:disabled {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+input {
+  caret-color: rgba(128, 128, 128, 0.121);
+}
+
+.modal {
+  position: absolute;
+  width: max-content;
+  height: max-content;
+  padding: 60px;
+  top: 50;
+  left: 50;
+  transform: translate(-50, -50);
+  background: rgb(230, 230, 230);
+  border: 2px solid rgb(176, 176, 176);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  display: none;
+}
+.content p {
+  position: relative;
+  color: red;
+  font-size: large;
+  font-weight: bold;
+}
+.x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: rgba(128, 128, 128, 0.24);
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.btns {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 2fr 1fr; /* two equal columns */
+  gap: 10px; /* spacing between buttons */
+}
+
+.submit {
+  margin-top: 10px;
+  width: 100%;
+  padding: 15px;
+  border-radius: 25px;
+  border: none;
+  font-size: large;
+  font-weight: 500;
+  background: rgb(61, 61, 61);
+  color: white;
+  transition: all 0.5s;
+
+  &:hover {
+    background: #000;
+  }
+}
+
+#reset {
+  margin-top: 10px;
+  width: 100%;
+  padding: 15px;
+  border-radius: 25px;
+  border: none;
+  font-size: large;
+  font-weight: 500;
+  background: rgb(61, 61, 61);
+  color: white;
+  transition: all 0.5s;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+
+  &:hover {
+    background: #000;
+  }
+}
+
+.fa-solid{
+  font-size: medium;
+}
